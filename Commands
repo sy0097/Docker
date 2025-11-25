@@ -1,0 +1,340 @@
+Docker swarm-------
+
+    1  yum update -y
+    2  amazon-linux-extras install -y epel
+    3  amazon-linux-extras install -y docker
+    4  docker ps
+    5  systemctl docker start
+    6  systemctl start dokcer
+    7  systemctl start docker
+    8  docker ps
+    9  docker images
+   10  docker swarm init
+   11  docker service create --name mysvc --replicas 4 -p 9080:8080 tomcat
+   12  docker inspect service mysvc
+   13    docker service inspect --pretty mysvc
+   14  docker service create --name nginxsvc --replicas 4 --replicas-max-per-node 1 nginx
+   15  socker service ls
+   16  docker service ls
+   17  docker nodels
+   18  docker node ls
+   19  docker ps
+   20  docker rm mysvc
+   21  docker rm mysvc -f
+   22  docker service rm mysvc
+   23  docker service ps nginxsvc
+   24  
+   
+   docker ps
+    7  docker images
+    8  docker ps -a
+    9  ifconfig
+   10  docker run -d -P nginx
+   11  docker ps
+   12  docker inspect 7ab62a92a438
+   13  ifconfig
+   14  docker ps
+   15  docker ps -a
+   16  docker exec -it 7ab62a92a438 bash
+   17  docker ps
+   18  docker exec -it 7ab62a92a438 bash
+   19  ls
+   20  ifconfig
+   21  docker run -d -P tomcat
+   22  docker ps
+   23  ifconfig
+   24  docker network ls
+   25  docker inspect 0f507091c0f1
+   26  docker network create --driver bridge mybridge
+   27  docker network ls
+   28  docker ps -a
+   29  docker rm -f 3bd3fa6fd53a 7ab62a92a438
+   30  docker ps -a
+   31  docker pull avenga/net-tools
+   32  docker pull busybox
+   33  docker pull willfarrel/ping
+   34  docker login
+   35  docker pull willfarrel/ping
+   36  docker pull willfarrell/ping
+   37  docker images
+   38  docker rmi busybox avenga/net-tools
+   39  docker images
+   40  docker ps
+   41  docker images
+   42  docker run -d -P --name con1 willfarrell/ping
+   43  docker ps
+   44  docker run -d -P --name con2 willfarrell/ping
+   45  docker inspect con1
+   46  docker inspect con1 |grep network
+   47  docker inspect con1 --pretty4
+   48  docker inspect con1 --pretty
+   49  docker inspect --pretty con1
+   50  docker service ls
+   51  docker inspect con1 --pretty
+   52  docker inspect network
+   53  docker inspect network mybridge --pretty
+   54  docker inspect con1
+   55  docker inspect con1 |grep networks
+   56  docker inspect con1 |grep Networks
+   57  docker inspect con1 |grep NetworkSettings
+   58  docker ps
+   59  docker run -d -P --name con3 --network mybridge willfarrell/ping
+   60  docker run -d -P --name con4 --network mybridge willfarrell/ping
+   61  docker ps
+   62  docker exec con1 host -i
+   63  docker exec con1 hostname -i
+   64  docker exec con2 hostname -i
+   65  docker exec con3 hostname -i
+   66  docker exec con4 hostname -i
+   67  docker exec con1 ping 172.17.0.3
+   68  docker exec con1 ping 172.18.0.3
+   69  docker ps
+   70  docker network connect mybridge con1
+   71  docker exec con1 hostname -i
+   72  docker exec con1 ping 172.18.0.2
+   73  docker exec con1 ping 172.18.0.3
+   25  docker node inspect ip-172-31-13-42.ap-south-1.compute.internal |grep type
+   26  docker service create --name tomcatsvc --replicas 3 --constraint 'node.labels.type == queue' tomcat
+   27  docker ps
+   28  history
+   29	docker service ls
+   30  systemctl start docker
+   31  docker service ls
+   32  docker service rm tomcatsvc nginxsvc
+   33  docker service ls
+   34  docker node ls
+   35  docker service create --name mysvc --replicas 4 -p 9080:8080 tomcat
+   36   docker service update --image=nginx mysvc
+   37  docker service ps mysvc
+   38  docker inspect mysvc --pretty
+   39  docker inspect --pretty mysvc
+   40  docker inspect --preety mysvc
+   41  docker service inspect mysvc --pretty
+   42  docker service ps mysvc
+   44   docker service update --image=tomcat mysvc --update-parallelism 3
+   45  docker service ls
+   47  docker service update --publish-add 9080:80 mysvcfsds
+   48  docker service ps mysvc
+   49  docker service update --publish-add 9080:80 mysvc
+   50  docker service update --publish-add 9081:80 mysvc --update-parallelism 4
+   51  ls -ltr
+   52  vi compose.yml
+   53  cat compose.yml
+   54  docker stack deploy -c compose.yml mystk
+   55  docker ps
+   56  docker stack ps
+   57  docker stack ps mystk
+   58  docker service ls
+   60  docker volume ls
+   61  docker volume create myvol
+   62  docker volume ls
+   63  docker inspect volume myvol
+   64  cd /var/lib/docker/volumes/myvol/_data
+   65  ls
+   66  docker stack deploy -c compose.yml mystk
+   67  cat compose.yml
+   68  cd ~
+   69  docker stack deploy -c compose.yml mystk
+   70  docker ps
+   71  docker service ps
+   72  docker service ps mystk
+   73  docker stack ps mystk
+   74  vi compose.yml
+   75  docker stack deploy -c compose.yml mystk
+   76  docker stack ps mystk
+   77  cat compose.yml
+   78  docker stack ps mystk
+   79  docker service ls
+   80  docker stack rm mystk
+   81  docker stack deploy -c compose.yml mystk
+   82  docker stack ps mystk
+   83  docker service ls
+   
+   
+   
+   ????????????????????????????????????????????????Docker Networking?////////////
+   docker ps
+    7  docker images
+    8  docker ps -a
+    9  ifconfig
+   10  docker run -d -P nginx
+   11  docker ps
+   12  docker inspect 7ab62a92a438
+   13  ifconfig
+   14  docker ps
+   15  docker ps -a
+   16  docker exec -it 7ab62a92a438 bash
+   17  docker ps
+   18  docker exec -it 7ab62a92a438 bash
+   19  ls
+   20  ifconfig
+   21  docker run -d -P tomcat
+   22  docker ps
+   23  ifconfig
+   24  docker network ls
+   25  docker inspect 0f507091c0f1
+   26  docker network create --driver bridge mybridge
+   27  docker network ls
+   28  docker ps -a
+   29  docker rm -f 3bd3fa6fd53a 7ab62a92a438
+   30  docker ps -a
+   31  docker pull avenga/net-tools
+   32  docker pull busybox
+   33  docker pull willfarrel/ping
+   34  docker login
+   35  docker pull willfarrel/ping
+   36  docker pull willfarrell/ping
+   37  docker images
+   38  docker rmi busybox avenga/net-tools
+   39  docker images
+   40  docker ps
+   41  docker images
+   42  docker run -d -P --name con1 willfarrell/ping
+   43  docker ps
+   44  docker run -d -P --name con2 willfarrell/ping
+   45  docker inspect con1
+   46  docker inspect con1 |grep network
+   47  docker inspect con1 --pretty4
+   48  docker inspect con1 --pretty
+   49  docker inspect --pretty con1
+   50  docker service ls
+   51  docker inspect con1 --pretty
+   52  docker inspect network
+   53  docker inspect network mybridge --pretty
+   54  docker inspect con1
+   55  docker inspect con1 |grep networks
+   56  docker inspect con1 |grep Networks
+   57  docker inspect con1 |grep NetworkSettings
+   58  docker ps
+   59  docker run -d -P --name con3 --network mybridge willfarrell/ping
+   60  docker run -d -P --name con4 --network mybridge willfarrell/ping
+   61  docker ps
+   62  docker exec con1 host -i
+   63  docker exec con1 hostname -i
+   64  docker exec con2 hostname -i
+   65  docker exec con3 hostname -i
+   66  docker exec con4 hostname -i
+   67  docker exec con1 ping 172.17.0.3
+   68  docker exec con1 ping 172.18.0.3
+   69  docker ps
+   70  docker network connect mybridge con1
+   71  docker exec con1 hostname -i
+   72  docker exec con1 ping 172.18.0.2
+   73  docker exec con1 ping 172.18.0.3
+   docker nework ls
+   76  docker network ls
+   77  docker ps
+   78  docker ls
+   79  docker ps
+   80  docker run -d -P --name con1 --network host willfarrell/ping
+   81  docker run -d -P --name con5 --network host willfarrell/ping
+   82  docker ps
+   83  docker exec con5 hostname -i
+   84  docker ps
+   85  docker ps -a
+   86  docker ps
+   87  docker ps
+   88  docker rm -f con1 con2 con3 con4 con5
+   89  docker ps -a
+   90  docker run -d -P --name con1 --network null wirefarrel/ping
+   91  docker run -d -P --name con1 --network null wirefarrell;/ping
+   92  docker run -d -P --name con1 --network null wirefarrell/ping
+   93  docker run -d -P --name con1 --network null willfarrell/ping
+   94  docker network ls
+   95  docker run -d -P --name con1 --network none willfarrell/ping
+   96  docker ps
+   97  docker ps -a
+   98  docker rm con1 -f
+   99  docker run -d -P --name con1 --network none willfarrell/ping
+  100  docker ps
+  101  docker ps -a
+  102  docker ps
+  103  docker network ls
+  104  docker inspect  bridge
+  105  ifconfig
+  106  vi nginxfile.yml
+  107  cat nginxfile.yml
+  108  docker build -f nginxfile.yml -t sy007/newimageforsec .
+  109  docker ps
+  110  systemctl start docker
+  111  docker build -f nginxfile.yml -t sy007/newimageforsec .
+  112  docker ps
+  113  docker ps -a
+  114  docker rm -f con1
+  115  docker images
+  116  docker push sy007/newimageforsec
+  117  docker ps
+  118  docker trust key generate anil
+  119  cat /root/anil.pub
+   
+   
+   
+ /////////////////////////////
+ Docker security:->
+ 
+ Image
+ DCT-docker content trust images
+ 
+		docker images
+  116  docker push sy007/newimageforsec
+  117  docker ps
+  118  docker trust key generate anil
+  119  cat /root/anil.pub
+  120  docker trust signer add --key /root/anil.pub anil sy007/newimageforsec
+  ocker images
+  125  docker image -t sy007/newimageforsec sy007/newimageforsec:signed
+  126  docker image tag sy007/newimageforsec sy007/newimageforsec:signed
+  127  docker images
+  128  docker trust sign sy007/newimageforsec:signed
+  129  docker push sy007/newimageforsec:signed
+  130  export Docker_Content_Trust=1
+  131  docker images
+  132  docker rmi -f sy007/newimageforsec sy007/newimageforsec tomcat nginx
+  133  docker images
+  134  docker rmi sy007/newimageforsec:signed willfarrell/ping
+  135  docker images
+  136  docker pull sy007/newimageforsec:latest
+  137  docker images
+  138  export DOCKER_CONTENT_TRUST=1
+  139  docker images
+  140  docker rmi sy007/newimageforsec:latest
+  141  docker images
+  142  docker pull sy007/newimageforsec:latest
+  143  docker pull sy007/newimageforsec:signed
+  144  docker pull sy007/myimage:v1
+  145  docker pull sy007/webapp:v1
+  146  vi dockermyapp.yml
+  147  docker build -f dockermyapp.yml -t sy007/newimage:securetag .
+  148  cat dockermyapp.yml
+  149  vi docker.yml
+  150  docker build -f docker.yml -t sy007/newimage:securetag .
+  151  vi doc.yml
+  152  docker build -f doc.yml -t sy007/newimage:securetag .
+  153  touch sample.war
+  154  ls
+  155  docker build -f doc.yml -t sy007/newimage:securetag .
+  156  touch sampleapp.war
+  157  docker build -f doc.yml -t sy007/newimage:securetag .
+  158  docker images
+  159  docker turst signer add --key /root/anil.pub anil sy007/newimage:securetag
+  160  docker trustt signer add --key /root/anil.pub anil sy007/newimage:securetag
+  161  docker trust signer add --key /root/anil.pub anil sy007/newimage:securetag
+  162  docker push sy007/newimage:securetag
+ 
+ 
+ 
+ 
+ //////////////////
+ Docker enterprise edition:->
+ docker community edition and enterprise edition
+ 
+ Docker CE                       Docker EE(owned by mirantis) (they are also using Kubernetes as background)
+ linux								windows
+ no UI								UI
+ less security						more security with roll based access control (RBAC)
+ 
+ -Mirantis is providing the both docker swarm container orchetrastation and kuberenetes
+ 
+ Universal control pane
+ 
+ 
